@@ -25,6 +25,23 @@
     }
     img.media-check:not([src]) + .image-fallback { display: flex; }
   </style>
+<style>
+.advasis-video-thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:center;font:inherit;color:inherit;transition:transform .2s ease}
+.advasis-video-thumb:hover,.advasis-video-thumb:focus-visible{transform:translateY(-3px)}
+.advasis-video-thumb:focus-visible{outline:3px solid #6366f1;outline-offset:3px;border-radius:12px}
+.advasis-video-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#1e1b4b;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:box-shadow .2s ease}
+.advasis-video-thumb:hover .advasis-video-frame{box-shadow:0 10px 24px rgba(30,27,75,.28)}
+.advasis-video-frame img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.advasis-video-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#e00;box-shadow:0 2px 10px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.advasis-video-play::before{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.advasis-video-caption{display:block;margin-top:10px;font-size:.8rem;font-weight:500;color:#525252}
+.advasis-modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:56px 16px 16px;background:rgba(0,0,0,.85)}
+.advasis-modal[hidden]{display:none}
+.advasis-modal-inner{position:relative;width:100%;max-width:960px}
+.advasis-modal-inner video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+.advasis-modal-close{position:absolute;top:-46px;right:0;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.advasis-modal-close:hover,.advasis-modal-close:focus-visible{background:rgba(255,255,255,.3)}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="142907e4-5cf4-4607-9b99-cc12ca066bd8"></script>
 </head>
 <body class="bg-neutral-50 text-neutral-800 font-sans antialiased selection:bg-neutral-200">
@@ -217,6 +234,7 @@
             <h3 class="text-2xl font-light text-neutral-900 mb-3">ADVASIS Change Management Simulation</h3>
             <p class="text-sm text-neutral-600 font-light leading-relaxed mb-3">An experiential simulation for exploring the human dynamics of organisational change, stakeholder engagement and strategic decisions.</p>
             <p class="text-xs font-medium text-neutral-500 mb-6">Optimised for desktop</p>
+            <div class="mb-6"><button type="button" class="advasis-video-thumb" aria-label="Play ADVASIS simulation video"><span class="advasis-video-frame"><img src="SIM%20welcome%20page.jpg" alt="" onerror="this.style.display='none'"><span class="advasis-video-play" aria-hidden="true"></span></span><span class="advasis-video-caption">Watch: 35-second tour</span></button></div>
           </div>
           <a href="#advasis" class="inline-flex items-center justify-center px-5 py-3 bg-neutral-100 text-neutral-900 border border-neutral-200 rounded-full font-medium text-xs hover:bg-neutral-200 transition-colors">Explore ADVASIS &rarr;</a>
         </div>
@@ -250,6 +268,8 @@
         An interactive experiential platform designed for corporate workshops. Participants lead complex organisational transitions, managing stakeholder attitudes, action points, and strategic decisions in real time.
       </p>
     </div>
+
+    <div class="max-w-2xl mx-auto mb-12"><button type="button" class="advasis-video-thumb" aria-label="Play ADVASIS simulation video"><span class="advasis-video-frame"><img src="SIM%20welcome%20page.jpg" alt="" onerror="this.style.display='none'"><span class="advasis-video-play" aria-hidden="true"></span></span><span class="advasis-video-caption">Watch: 35-second tour</span></button></div>
 
     <!-- Interactive Visual Showcase -->
     <div class="grid md:grid-cols-3 gap-8">
@@ -564,6 +584,35 @@ document.addEventListener('click',function(e){
   if(href.indexOf('/happiness-design-lab/')>-1){track('tool_click',{tool:'happiness_design_lab'});return;}
   if(a.closest('nav')){var nav={'#about':'about','#organisations':'organisations','#individuals':'individuals','#tools':'tools','#artistic-performance':'artistic_performance'};if(nav[href])track('nav_click',{section:nav[href]});}
 },true);
+</script>
+<div id="advasis-video-modal" class="advasis-modal" role="dialog" aria-modal="true" aria-label="ADVASIS simulation video" hidden>
+  <div class="advasis-modal-inner">
+    <button type="button" class="advasis-modal-close" aria-label="Close video">&times;</button>
+    <video id="advasis-video-el" controls playsinline preload="none" src="/advasis-video.mp4"></video>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('advasis-video-modal'),video=document.getElementById('advasis-video-el');
+  if(!modal||!video)return;
+  var closeBtn=modal.querySelector('.advasis-modal-close'),opener=null;
+  function openVideo(btn){
+    opener=btn;modal.hidden=false;document.body.style.overflow='hidden';
+    try{if(window.umami)umami.track('video_open',{video:'advasis'});}catch(e){}
+    var p=video.play();if(p&&p.catch)p.catch(function(){});
+    closeBtn.focus();
+  }
+  function closeVideo(){
+    video.pause();try{video.currentTime=0;}catch(e){}
+    modal.hidden=true;document.body.style.overflow='';
+    if(opener&&opener.focus)opener.focus();
+  }
+  var thumbs=document.querySelectorAll('.advasis-video-thumb');
+  for(var i=0;i<thumbs.length;i++){(function(b){b.addEventListener('click',function(){openVideo(b);});})(thumbs[i]);}
+  closeBtn.addEventListener('click',closeVideo);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeVideo();});
+  document.addEventListener('keydown',function(e){if(!modal.hidden&&(e.key==='Escape'||e.key==='Esc'))closeVideo();});
+})();
 </script>
 </body>
 </html>
