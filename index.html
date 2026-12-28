@@ -25,6 +25,7 @@
     }
     img.media-check:not([src]) + .image-fallback { display: flex; }
   </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="142907e4-5cf4-4607-9b99-cc12ca066bd8"></script>
 </head>
 <body class="bg-neutral-50 text-neutral-800 font-sans antialiased selection:bg-neutral-200">
 
@@ -546,5 +547,23 @@
     <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full rounded-lg shadow-xl" />
   </div>
 
+<script>
+/* Usage analytics (Umami): event names and fixed labels only. Never anything typed in a form. */
+function track(n,d){try{if(window.umami)umami.track(n,d||{});}catch(e){}}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+  var href=a.getAttribute('href')||'',oc=a.getAttribute('onclick')||'';
+  if(oc==='openContactModal()'){track('contact_open');return;}
+  if(oc==='sendContactMessage()'){track('contact_send');return;}
+  var out=[['youtu.be/LfWvCeD6XCg','tedx_jamming_youtube'],['youtube.com/watch?v=lKINXMgvxhY','tedx_psychology_youtube'],['ted.com/talks/daniele_dell_erba_managing_the_psychology_of_big_change','tedx_psychology_ted'],['insightsforyourconsideration.art','insights_for_your_consideration'],['amazon.com/','amazon_book']];
+  for(var i=0;i<out.length;i++){if(href.indexOf(out[i][0])>-1){track('outbound_click',{destination:out[i][1]});return;}}
+  if(href==='#advasis'){track('tool_click',{tool:'advasis_section'});return;}
+  if(href.indexOf('simulation.mychangecoach.com')>-1){track('tool_click',{tool:'advasis_simulation'});return;}
+  if(href.indexOf('personalmotivation.vercel.app')>-1){track('tool_click',{tool:'path_finder'});return;}
+  if(href==='#happiness-design'){track('tool_click',{tool:'happiness_design_section'});return;}
+  if(href.indexOf('/happiness-design-lab/')>-1){track('tool_click',{tool:'happiness_design_lab'});return;}
+  if(a.closest('nav')){var nav={'#about':'about','#organisations':'organisations','#individuals':'individuals','#tools':'tools','#artistic-performance':'artistic_performance'};if(nav[href])track('nav_click',{section:nav[href]});}
+},true);
+</script>
 </body>
 </html>
